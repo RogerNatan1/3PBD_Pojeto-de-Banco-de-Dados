@@ -1,6 +1,8 @@
 USE academia_db;
 
+
 -- A) Verificar se o aluno esta apto para entrar (matricula ativa, dentro da validade e com pagamento confirmado)
+
 SELECT
     a.id AS id_aluno,
     a.nome AS nome_aluno,
@@ -18,7 +20,9 @@ WHERE a.id = 1
   AND m.data_validade >= CURDATE()
   AND p.id IS NOT NULL;
 
+
 -- B) Registrar entrada na roleta somente se houver matricula ativa, valida e paga
+
 INSERT INTO registra_acesso (id_aluno, id_roleta, data_entrada, data_saida)
 SELECT
     a.id,
@@ -35,7 +39,9 @@ WHERE a.id = 1
   AND p.status = 'PAGO'
   AND r.status = 'ATIVA';
 
+
 -- C) Registrar saida do aluno na roleta (atualizando o ultimo acesso em aberto)
+
 UPDATE registra_acesso
 SET data_saida = NOW()
 WHERE id_aluno = 1
@@ -43,7 +49,9 @@ WHERE id_aluno = 1
 ORDER BY data_entrada DESC
 LIMIT 1;
 
+
 -- D) Relatorio consolidado de acessos, planos e pagamentos
+
 SELECT
     ra.id AS id_acesso,
     a.nome AS aluno,

@@ -50,7 +50,22 @@ ORDER BY data_entrada DESC
 LIMIT 1;
 
 
--- D) Relatorio consolidado de acessos, planos e pagamentos
+-- D) Agendamento de Treino
+
+INSERT INTO serie_musculacao (id_aluno, nome, objetivo, descricao)
+SELECT
+    a.id,
+    'Treino Agendado - Superiores (08/12/2026 15:00)',
+    'Hipertrofia',
+    201
+FROM aluno a
+JOIN matricula m ON m.id_aluno = a.id
+WHERE a.id = 1
+  AND m.status = 'ATIVA'
+  AND m.data_validade >= CURDATE()
+LIMIT 1;
+
+-- E) Relatorio consolidado de acessos, planos e pagamentos
 
 SELECT
     ra.id AS id_acesso,
